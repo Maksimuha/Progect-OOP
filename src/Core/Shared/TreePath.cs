@@ -22,10 +22,10 @@ public record TreePath
         var parts = path.Split(Separator);
 
         if (parts.Any(string.IsNullOrWhiteSpace))
-            throw new ArgumentException("Неверный формат пути в дереве оргструктуры.");
-
-        if (!parts.All(p => Guid.TryParse(p, out _)))
-            throw new ArgumentException("Путь должен состоять из Guid, разделенных точкой.");
+        {
+            throw new ArgumentException(
+                "Путь не может содержать пустые сегменты.");
+        }
 
         return new TreePath(path, (short)parts.Length);
     }

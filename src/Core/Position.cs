@@ -1,4 +1,5 @@
 using Core.Shared;
+using static System.ArgumentNullException;
 
 namespace Core;
 
@@ -25,6 +26,9 @@ public sealed class Position
         DOnotEmptyString name,
         DOnotEmptyString description)
     {
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentNullException.ThrowIfNull(description);
+
         return new Position(
             PositionId.New(),
             name,

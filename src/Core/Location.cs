@@ -29,6 +29,10 @@ public sealed class Location
         DOnotEmptyString address,
         TimeZonee timeZone)
     {
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentNullException.ThrowIfNull(address);
+        ArgumentNullException.ThrowIfNull(timeZone);
+
         return new Location(
             LocationId.New(),
             name,
