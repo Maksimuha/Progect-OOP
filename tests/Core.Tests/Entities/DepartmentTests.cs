@@ -163,6 +163,33 @@ public sealed class DepartmentTests
     }
 
     [Fact]
+    public void Update_ChildIdentifier_ChangesOnlyLastSegment()
+    {
+        var parent = TestData.Department(identifier: "it");
+        var child = Department.CreateChild(TestData.Text("Support"), TestData.Text("it"), parent);
+
+        child.Update(identifier: TestData.Text("support"));
+
+        Assert.Equal("it.support", child.Path.Path);
+        Assert.Equal(2, child.Path.Depth);
+        Assert.Equal("it", parent.Path.Path);
+    }
+
+    [Fact]
+    public void Update_IdentifierWithSeparator_LeavesDepartmentUnchanged()
+    {
+        var department = TestData.Department(identifier: "it");
+        var name = department.Name;
+
+        Assert.Throws<ArgumentException>(() =>
+            department.Update(TestData.Text("New name"), TestData.Text("it.support")));
+
+        Assert.Equal(name, department.Name);
+        Assert.Equal("it", department.Identifier.Value);
+        Assert.Equal("it", department.Path.Path);
+    }
+
+    [Fact]
     public void Update_AllValues_ChangesNameAndIdentifier()
     {
         var department = TestData.Department();

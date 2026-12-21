@@ -10,6 +10,14 @@ public sealed class Position
     public DOnotEmptyString Description { get; private set; }
     public EntityTime LifeTime { get; private set; }
 
+    // Для загрузки из БД через EF Core.
+    private Position()
+    {
+        Name = null!;
+        Description = null!;
+        LifeTime = null!;
+    }
+
     private Position(
         PositionId id,
         DOnotEmptyString name,
