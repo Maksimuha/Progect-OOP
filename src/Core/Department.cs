@@ -14,6 +14,15 @@ public sealed class Department
     private readonly List<DepartmentLocation> _locations = new();
     private readonly List<DepartmentPosition> _positions = new();
 
+    // Для загрузки из БД через EF Core.
+    private Department()
+    {
+        Name = null!;
+        Identifier = null!;
+        Path = null!;
+        LifeTime = null!;
+    }
+
     private Department(
         DepartmentId id,
         DOnotEmptyString name,
@@ -148,11 +157,16 @@ public sealed class Department
     {
         EnsureNotArchived();
 
-        bool changed = false;
-        if (name is not null) { Name = name; changed = true; }
-        if (identifier is not null) { Identifier = identifier; changed = true; }
+        if (name is null && identifier is null) return;
 
-        if (changed) LifeTime.Touch();
+        if (identifier is not null)
+        {
+            Path = Path.WithLastSegment(identifier);
+            Identifier = identifier;
+        }
+
+        if (name is not null) Name = name;
+        LifeTime.Touch();
     }
 
     public void Archive()

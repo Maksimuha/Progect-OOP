@@ -1,13 +1,24 @@
 using Core.Shared;
+using static System.ArgumentNullException;
 
 namespace Core;
 
 public sealed class Position
 {
+    public const int POSITION_MAX_NAME_LENGTH = 100;
+
     public PositionId Id { get; private set; }
     public DOnotEmptyString Name { get; private set; }
     public DOnotEmptyString Description { get; private set; }
     public EntityTime LifeTime { get; private set; }
+
+    // Для загрузки из БД через EF Core.
+    private Position()
+    {
+        Name = null!;
+        Description = null!;
+        LifeTime = null!;
+    }
 
     private Position(
         PositionId id,
@@ -25,6 +36,9 @@ public sealed class Position
         DOnotEmptyString name,
         DOnotEmptyString description)
     {
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentNullException.ThrowIfNull(description);
+
         return new Position(
             PositionId.New(),
             name,
