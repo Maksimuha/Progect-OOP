@@ -24,16 +24,16 @@ internal sealed class PositionConfig : IEntityTypeConfiguration<Position>
             .HasColumnName("name")
             .HasConversion(
                 name => name.Value,
-                value => DOnotEmptyString.Create(value, 100))
-            .HasMaxLength(100)
+                value => DOnotEmptyString.Create(value, Position.POSITION_MAX_NAME_LENGTH))
+            .HasMaxLength(Position.POSITION_MAX_NAME_LENGTH)
             .IsRequired();
 
         builder.Property(x => x.Description)
             .HasColumnName("description")
             .HasConversion(
                 description => description.Value,
-                value => DOnotEmptyString.Create(value, 200))
-            .HasMaxLength(200)
+                value => DOnotEmptyString.Create(value, Constants.MAX_DESCRIPTION_LENGTH))
+            .HasMaxLength(Constants.MAX_DESCRIPTION_LENGTH)
             .IsRequired();
 
         builder.ComplexProperty(x => x.LifeTime, time =>

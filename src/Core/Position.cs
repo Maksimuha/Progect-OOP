@@ -5,6 +5,8 @@ namespace Core;
 
 public sealed class Position
 {
+    public const int POSITION_MAX_NAME_LENGTH = 100;
+
     public PositionId Id { get; private set; }
     public DOnotEmptyString Name { get; private set; }
     public DOnotEmptyString Description { get; private set; }

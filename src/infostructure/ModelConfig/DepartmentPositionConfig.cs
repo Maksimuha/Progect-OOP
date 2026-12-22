@@ -29,8 +29,10 @@ internal sealed class DepartmentPositionConfig : IEntityTypeConfiguration<Depart
 
         builder.Property(x => x.PositionName)
             .HasColumnName("position_name")
-            .HasConversion(x => x.Value, value => DOnotEmptyString.Create(value, 100))
-            .HasMaxLength(100)
+            .HasConversion(
+                name => name.Value,
+                value => DOnotEmptyString.Create(value, Position.POSITION_MAX_NAME_LENGTH))
+            .HasMaxLength(Position.POSITION_MAX_NAME_LENGTH)
             .IsRequired();
 
         builder.ComplexProperty(x => x.LifeTime, time =>
