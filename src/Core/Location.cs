@@ -10,6 +10,15 @@ public sealed class Location
     public TimeZonee TimeZone { get; private set; }
     public EntityTime LifeTime { get; private set; }
 
+    // Для загрузки из БД через EF Core.
+    private Location()
+    {
+        Name = null!;
+        Address = null!;
+        TimeZone = null!;
+        LifeTime = null!;
+    }
+
     private Location(
         LocationId id,
         DOnotEmptyString name,
@@ -29,6 +38,10 @@ public sealed class Location
         DOnotEmptyString address,
         TimeZonee timeZone)
     {
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentNullException.ThrowIfNull(address);
+        ArgumentNullException.ThrowIfNull(timeZone);
+
         return new Location(
             LocationId.New(),
             name,

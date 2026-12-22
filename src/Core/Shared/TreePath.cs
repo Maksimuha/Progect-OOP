@@ -22,10 +22,10 @@ public record TreePath
         var parts = path.Split(Separator);
 
         if (parts.Any(string.IsNullOrWhiteSpace))
-            throw new ArgumentException("Неверный формат пути в дереве оргструктуры.");
-
-        if (!parts.All(p => Guid.TryParse(p, out _)))
-            throw new ArgumentException("Путь должен состоять из Guid, разделенных точкой.");
+        {
+            throw new ArgumentException(
+                "Путь не может содержать пустые сегменты.");
+        }
 
         return new TreePath(path, (short)parts.Length);
     }
@@ -33,13 +33,29 @@ public record TreePath
     // Создание корневого пути
     public static TreePath CreateRoot(DOnotEmptyString departmentId)
     {
+        ValidateSegment(departmentId);
         return new TreePath(departmentId.Value, 1);
     }
 
     // Формирование дочернего пути
     public TreePath AppendedChild(DOnotEmptyString childId)
     {
+        ValidateSegment(childId);
         return new TreePath($"{Path}{Separator}{childId.Value}", (short)(Depth + 1));
+    }
+
+    public TreePath WithLastSegment(DOnotEmptyString identifier)
+    {
+        ValidateSegment(identifier);
+        var prefix = Path[..(Path.LastIndexOf(Separator) + 1)];
+        return new TreePath(prefix + identifier.Value, Depth);
+    }
+
+    private static void ValidateSegment(DOnotEmptyString identifier)
+    {
+        ArgumentNullException.ThrowIfNull(identifier);
+        if (identifier.Value.Contains(Separator))
+            throw new ArgumentException("Идентификатор подразделения не может содержать точку.", nameof(identifier));
     }
 
     // Проверка, что текущий путь — потомок другого
