@@ -9,8 +9,6 @@ public record DOnotEmptyString
     }
     public static DOnotEmptyString Create(string notEmptyString, int size)
     {
-        ArgumentNullException.ThrowIfNull(notEmptyString);
-        
         notEmptyString = notEmptyString.Trim();
         if (string.IsNullOrWhiteSpace(notEmptyString))
         {

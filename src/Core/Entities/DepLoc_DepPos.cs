@@ -9,13 +9,6 @@ public class DepartmentLocation
     public EntityTime LifeTime { get; private set; }
     public DOnotEmptyString LocationName { get; private set; }
 
-    // Для загрузки из БД через EF Core.
-    private DepartmentLocation()
-    {
-        LifeTime = null!;
-        LocationName = null!;
-    }
-
     private DepartmentLocation(DepartmentId departmentId, LocationId locationId, EntityTime lifeTime, DOnotEmptyString locationName)
     {
         DepartmentId = departmentId;
@@ -38,13 +31,6 @@ public sealed class DepartmentPosition
     public PositionId PositionId { get; private set; }
     public EntityTime LifeTime { get; private set; }
     public DOnotEmptyString PositionName { get; private set; }
-
-    // Для загрузки из БД через EF Core.
-    private DepartmentPosition()
-    {
-        LifeTime = null!;
-        PositionName = null!;
-    }
 
     private DepartmentPosition(
         DepartmentId departmentId,
